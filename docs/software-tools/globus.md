@@ -13,6 +13,7 @@ There are two different Globus Collections (formerly known as an endpoint) that 
 |---|---|
 | CephFS | /home |
 | NAIDIN | /epccfs |
+| RDFaaS | /rdfaas |
 
 A full step-by-step guide on transferring data to/from Cirrus is provided below.
 
@@ -27,7 +28,7 @@ A full step-by-step guide on transferring data to/from Cirrus is provided below.
 5. Click on the EPCC SAFE (safe.epcc.ed.ac.uk) link.
 6. Select the correct User account (if you have more than one). Click *Accept*.
 7. Now confirm your Globus credentials. Click *Allow*.
-8. The top-level Cirrus directory will be shown (i.e. `/home` or `/epccfs` ).
+8. The top-level Cirrus directory will be shown (i.e. `/home`, `/epccfs` or `/rdfaas` ).
 9. Navigate to the directory you want to transfer data to/from.
 
 ### Setting up the other end of the transfer

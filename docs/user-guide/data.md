@@ -8,11 +8,12 @@ In all cases of data transfer, users should use the Cirrus login nodes.
 
 ## Cirrus file systems and storage
 
-There are three different data storage types available to users:
+There are four different data storage types available to users:
 
 - Home file system (CephFS)
 - EPCCFS (VAST)
 - Work file system (Lustre) - deprecated
+- RDFaaS file systems
 
 Each type of storage has different characteristics and policies, and is
 suitable for different types of use.
@@ -26,11 +27,12 @@ Each type of node sees a different combination of the storage types. The
 following table shows which storage options are available on different
 node types:
 
-| Storage     | Login nodes | Compute nodes | Location  | Notes     |
-|-------------|-------------|---------------|-----------|-----------|
-| Home        | yes         | no            | `/home`   | No backup |
-| EPCCFS      | yes         | yes           | `/epccfs` | No backup |
-| Work        | yes         | yes           | `/work`   | Deprecated. No backup. read-only, available until at least 21 Nov 2026 |
+| Storage     | Login nodes | Compute nodes | Location  | Collection on Globus | Notes     |
+|-------------|-------------|---------------|-----------|----------------------|-----------|
+| Home        | yes         | no            | `/home`   | CephFS               | No backup |
+| EPCCFS      | yes         | yes           | `/epccfs` | NAIDIN               | No backup |
+| RDFaaS      | yes         | yes           | `/rdfaas` | RDFaaS               | No backup, read-only, available until at least 31 Mar 2027 |
+| Work        | yes         | yes           | `/work`   | (Not available)      | Deprecated. No backup. read-only, available until 14 Dec 2026 |
 
 
 ### Home file system
@@ -204,12 +206,43 @@ Snapshots are taken weekly (for each of the past 5 weeks), daily (for each
 of the past 8 days) and hourly (for each of the last 25 hours). You can
 access the snapshots at `.snapshot` from any given directory on EPCCFS.
 
+### RDFaaS file systems
+
+The RDFaaS file systems were originally available on the [ARCHER2 UK National Supercomputing Service](https://www.archer2.ac.uk) and have been made available on Cirrus to allow projects and users to retrieve data.
+
+!!! Important "Read only, available until at least 31 Mar 2027"
+    As part of the ARCHER2 end of life, the RDFaaS file systems are available in read-only form on Cirrus until at least 31 Mar 2027. Read-only access will. Users should copy any data they wish to keep off RDFaaS storage before this date.
+
+!!! Important "No backup"
+    There are no backups of any data on the RDFaaS file systems. You should
+    ensure you have copies of any critical data in a secure location to
+    protect against loss of data from hardware failures.
+
+#### Directory locations
+
+You can find your directories on the EPCCFS at either:
+
+```
+/rdfaas/epsrc
+```
+
+or 
+
+```
+/rdfaas/general
+```
+
+depending on whether you had access to the EPSRC or General partitions on ARCHER2.
+
+!!! tip "RDFaaS file systems available via Globus Online"
+    The RDFaaS file systems are also available via [Globus Online](../software-tools/globus.md) to enable large-scale data transfer.
+
 ### Work file system
 
 !!! Important "Read only from 16 Sep 2026"
     As part of the work to switch to the [EPCCFS storage](#epccfs-storage), the
     Work file system has been read-only from 16 Sep 2026. Read-only access will be
-    maintained until at least 21 Nov 2026 - users should copy any data they wish to
+    maintained until 14 Dec 2026 - users should copy any data they wish to
     keep off of Work before this date.
 
 !!! Important "No backup"
