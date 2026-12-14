@@ -138,15 +138,15 @@ very similar to that for using them on the login nodes. The only
 difference is that you first have to submit an interactive serial job to
 get interactive access to the compute node.
 
-First though, move to a suitable location on `/work` and copy the
+First though, move to a suitable location on `/epccfs` and copy the
 `hello-world` container image file. This step is necessary as the compute
 nodes do not have access to the `/home` file system. (This step assumes
 you already downloaded the image as described above, if you have not done
-this you can download directly to the `/work` file system by following the
+this you can download directly to the `/epccfs` file system by following the
 instructions above.)
 
 ```bash
-[user@login01 ~]$ cd ${HOME/home/work}
+[user@login01 ~]$ cd ${HOME/home/epccfs}
 [user@login01 ~]$ cp ~/hello-world.sif .
 ```
 
@@ -172,12 +172,12 @@ salloc: Nodes cs-n0030 are ready for job
    nodes to compute nodes.
    
 Note the prompt has changed to show you are on a compute node. Once you
-are logged in to the compute node, move to a suitable location on `/work`
+are logged in to the compute node, move to a suitable location on `/epccfs`
 as before. You can now create a container from the `hello-world.sif`
 container image file in the same way you did on the login node.
 
 ```bash
-[user@cs-n0030 ~]$ cd ${HOME/home/work}
+[user@cs-n0030 ~]$ cd ${HOME/home/epccfs}
 [user@cs-n0030 ~]$ apptainer shell hello-world.sif
 Apptainer> exit
 exit
@@ -255,7 +255,7 @@ image file in parallel.
 #SBATCH --account=[budget code]
 
 # The host bind paths for the Singularity container.
-BIND_ARGS=/work/y07/shared/cirrus-ex,/path/to/input/files
+BIND_ARGS=/epccfs/y07/shared/cirrus-ex,/path/to/input/files
 
 # The file containing environment variable settings that will allow
 # the container to find libraries on the host, e.g., LD_LIBRARY_PATH . 
@@ -426,11 +426,11 @@ podman push auser/osu-benchmarks:7.5.1
 ```
 
 Finally, you need to use Apptainer on Cirrus to convert the Docker container image
-to an Apptainer container image file. Log into Cirrus, move to the work file system
+to an Apptainer container image file. Log into Cirrus, move to the epccfs file system
 and then use a command like:
 
 ```bash
-auser@login01:/work/t01/t01/auser> apptainer build osu-benchmarks-7.5.1.sif docker://auser/osu-benchmarks:7.5.1
+auser@login01:/epccfs/t01/t01/auser> apptainer build osu-benchmarks-7.5.1.sif docker://auser/osu-benchmarks:7.5.1
 ```
 
 !!! tip
@@ -493,7 +493,7 @@ The only changes from a standard submission script are:
 - `srun` calls the `apptainer` software with the container image file we created rather than the parallel program directly.
 
 !!! important
-    Remember that the image file must be located on `/work` to run jobs on the
+    Remember that the image file must be located on `/epccfs` to run jobs on the
     compute nodes.
 
 If the job runs correctly, you should see output similar to the following in your `slurm-*.out` 

@@ -26,8 +26,8 @@ should load the `spack` module:
     [auser@login03 ~]$ module load spack
 
 This configures Spack to place its cache on and install software to a directory
-called `.spack` in your base work directory, e.g. at
-`/work/t01/t01/auser/.spack`.
+called `.spack` in your base epccfs directory, e.g. at
+`/epccfs/t01/t01/auser/.spack`.
 
 At this point Spack is available to you via the `spack` command. You can get
 started with `spack help`, reading the [Spack
@@ -174,20 +174,20 @@ more information.
 
 Spack is configured using YAML files. The central installation on Cirrus made
 available to users is configured to use the HPE Cray Programming Environment and
-to allow you to start installing software to your `/work` directories right
+to allow you to start installing software to your `/epccfs` directories right
 away, but if you wish to make any changes you can provide your own overriding
 userspace configuration.
 
 Your own configuration should fit in the user level scope. On Cirrus Spack is
 configured to, by default, place and look for your configuration files in your
-work directory at e.g. `/work/t01/t01/auser/.spack`. You can however override
+epccfs directory at e.g. `/epccfs/t01/t01/auser/.spack`. You can however override
 this to have Spack use any directory you choose by setting the
 `SPACK_USER_CONFIG_PATH` environment variable, for example:
 
-    [auser@login03 ~]$ export SPACK_USER_CONFIG_PATH=/work/t01/t01/auser/spack-config
+    [auser@login03 ~]$ export SPACK_USER_CONFIG_PATH=/epccfs/t01/t01/auser/spack-config
 
 Of course this will need to be a directory where you have write permissions,
-such in your home or work directories, or in one of your project's `shared`
+such in your home or epccfs directories, or in one of your project's `shared`
 directories.
 
 You can edit the configuration files directly in a text editor or by

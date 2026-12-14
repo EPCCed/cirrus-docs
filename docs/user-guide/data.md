@@ -8,11 +8,10 @@ In all cases of data transfer, users should use the Cirrus login nodes.
 
 ## Cirrus file systems and storage
 
-There are four different data storage types available to users:
+There are three different data storage types available to users:
 
 - Home file system (CephFS)
 - EPCCFS (VAST)
-- Work file system (Lustre) - deprecated
 - RDFaaS file systems
 
 Each type of storage has different characteristics and policies, and is
@@ -32,7 +31,6 @@ node types:
 | Home        | yes         | no            | `/home`   | CephFS               | No backup |
 | EPCCFS      | yes         | yes           | `/epccfs` | NAIDIN               | No backup |
 | RDFaaS      | yes         | yes           | `/rdfaas` | RDFaaS               | No backup, read-only, available until at least 31 Mar 2027 |
-| Work        | yes         | yes           | `/work`   | (Not available)      | Deprecated. No backup. read-only, available until 14 Dec 2026 |
 
 
 ### Home file system
@@ -154,12 +152,12 @@ your EPCCFS directory will be at:
 
 You can use the standard Linux `cp` command to copy data from other Cirrus file
 systems to EPCCFS or vice versa. For example, to
-transfer the file `important-data.tar.gz` from the `/work` file system to
+transfer the file `important-data.tar.gz` from the `/epccfs` file system to
 `/epccfs` you would use the following command (assuming you are user `auser`
 in project `e05`):
 
 ```
-cp /work/e05/e05/auser/important-data.tar.gz /epccfs/e05/e05/auser/
+cp /epccfs/e05/e05/auser/important-data.tar.gz /epccfs/e05/e05/auser/
 ```
 
 (remember to replace the project code and username with your own username
@@ -236,25 +234,6 @@ depending on whether you had access to the EPSRC or General partitions on ARCHER
 
 !!! tip "RDFaaS file systems available via Globus Online"
     The RDFaaS file systems are also available via [Globus Online](../software-tools/globus.md) to enable large-scale data transfer.
-
-### Work file system
-
-!!! Important "Read only from 16 Sep 2026"
-    As part of the work to switch to the [EPCCFS storage](#epccfs-storage), the
-    Work file system has been read-only from 16 Sep 2026. Read-only access will be
-    maintained until 14 Dec 2026 - users should copy any data they wish to
-    keep off of Work before this date.
-
-!!! Important "No backup"
-    There are no backups of any data on the work file system. You should
-    ensure you have copies of any critical data in a secure location to
-    protect against loss of data from hardware failures.
-
-The work file system is now deprecated - please use [EPCCFS storage](#epccfs-storage)
-instead for data needed during Slurm jobs.
-
-Older Cirrus projects may have had an allocation on the work file system and their
-space can be accessed via the path `/work/[project-code]`. 
 
 ## Archiving
 
@@ -603,9 +582,9 @@ transfer:
 <!-- No Globus yet
 ### Data transfer using Globus
 
-The Cirrus `/work` filesystem, which is hosted on the e1000 fileserver, has a Globus Collection (formerly known as an endpoint) with the name `e1000-fs1 directories`   
+The Cirrus `/epccfs` filesystem, which is hosted on the e1000 fileserver, has a Globus Collection (formerly known as an endpoint) with the name `e1000-fs1 directories`   
 
-[Full step-by-step guide for using Globus](../globus) to transfer files to/from Cirrus `/work`
+[Full step-by-step guide for using Globus](../globus) to transfer files to/from Cirrus `/epccfs`
 
 -->
 

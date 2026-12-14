@@ -168,12 +168,12 @@ may be set to, e.g.,
 ${HOME}/OpenFOAM/${USER}
 ```
 Because user home directories are not available on the back end, this must be
-changed to a location in `\work` before any useful simulations can carried
+changed to a location in `\epccfs` before any useful simulations can carried
 out.
 
 If an extension to a central module is envisaged, set e.g.,
 ```
-export WM_PROJECT_USER_DIR=${HOME/home/work}/OpenFOAM/${USER}
+export WM_PROJECT_USER_DIR=${HOME/home/epccfs}/OpenFOAM/${USER}
 ```
 _after_ the relevant OpenFOAM module has been loaded.
 

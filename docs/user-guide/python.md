@@ -64,20 +64,20 @@ Second, select the base Python by loading the `cray-python` module that you wish
 
 Next, create the virtual environment within a designated folder.
 
-    python -m venv --system-site-packages /work/t01/t01/auser/myvenv
+    python -m venv --system-site-packages /epccfs/t01/t01/auser/myvenv
 
-In our example, the environment is created within a `myvenv` folder located on `/work`, which means the environment will be accessible
+In our example, the environment is created within a `myvenv` folder located on `/epccfs`, which means the environment will be accessible
 from the compute nodes. The `--system-site-packages` option ensures this environment is based on the currently loaded `cray-python`
 module. See [https://docs.python.org/3/library/venv.html](https://docs.python.org/3/library/venv.html) for more details.
 
 You're now ready to *activate* your environment.
 
-    source /work/t01/t01/auser/myvenv/bin/activate
+    source /epccfs/t01/t01/auser/myvenv/bin/activate
 
 !!! tip
     The `myvenv` path uses a fictitious project code, `t01`, and username, `auser`. Please remember to replace those values
-    with your actual project code and username. Alternatively, you could enter `${HOME/home/work}` in place of `/work/t01/t01/auser`.
-    That command fragment expands `${HOME}` and then replaces the `home` part with `work`.
+    with your actual project code and username. Alternatively, you could enter `${HOME/home/epccfs}` in place of `/epccfs/t01/t01/auser`.
+    That command fragment expands `${HOME}` and then replaces the `home` part with `epccfs`.
 
 Installing packages to your local environment can now be done as follows.
 
@@ -110,7 +110,7 @@ you must first activate the environment, by adding the activation command to the
 #SBATCH --partition=standard
 #SBATCH --qos=standard
 
-source /work/t01/t01/auser/myvenv/bin/activate
+source /epccfs/t01/t01/auser/myvenv/bin/activate
 
 export SRUN_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK}
 
@@ -118,9 +118,9 @@ srun --distribution=block:block --hint=nomultithread python myvenv-script.py
 ```
 
 !!! tip
-    If you find that a module you've installed to a virtual environment on `/work` isn't found when running a job, it may be that it was previously installed to the default location of `$HOME/.local` which is not mounted on the compute nodes. This can be an issue as `pip` will reuse any modules found at this default location rather than reinstall them into a virtual environment. Thus, even if the virtual environment is on `/work`, a module you've asked for may actually be located on `/home`.
+    If you find that a module you've installed to a virtual environment on `/epccfs` isn't found when running a job, it may be that it was previously installed to the default location of `$HOME/.local` which is not mounted on the compute nodes. This can be an issue as `pip` will reuse any modules found at this default location rather than reinstall them into a virtual environment. Thus, even if the virtual environment is on `/epccfs`, a module you've asked for may actually be located on `/home`.
 
-    You can check a module's install location and its dependencies with `pip show`, for example `pip show matplotlib`. You may then run `pip uninstall matplotlib` while no virtual environment is active to uninstall it from `$HOME/.local`, and then re-run `pip install matplotlib` while your virtual environment on `/work` is active to reinstall it there. You will need to do this for any modules installed on `/home` that will use either directly or indirectly. Remember you can check all your installed modules with `pip list`.
+    You can check a module's install location and its dependencies with `pip show`, for example `pip show matplotlib`. You may then run `pip uninstall matplotlib` while no virtual environment is active to uninstall it from `$HOME/.local`, and then re-run `pip install matplotlib` while your virtual environment on `/epccfs` is active to reinstall it there. You will need to do this for any modules installed on `/home` that will use either directly or indirectly. Remember you can check all your installed modules with `pip list`.
 
 ## Conda on Cirrus
 
@@ -145,14 +145,14 @@ different location as the home file systems are not available on the compute nod
 using conda from Cirrus compute nodes:
 
 1. Use a conda container image 
-2. Install conda on the work file system
+2. Install conda on the epccfs file system
 
 #### Use a conda container image
 
 You can pull official conda-based container images from Dockerhub that you can use if you want just the standard
 set of Python modules that come with the distribution. For example, to get the latest Anaconda distribution as an 
-Apptainer container image on the Cirrus work file system, you would use (on an Cirrus login node, from the
-directory on the work file system where you want to store the container image):
+Apptainer container image on the Cirrus epccfs file system, you would use (on an Cirrus login node, from the
+directory on the epccfs file system where you want to store the container image):
 
 ```
 apptainer build anaconda3.sif docker://continuumio/anaconda3
@@ -164,7 +164,7 @@ Once you have the container image, you can run scripts in it with a command like
 apptainer exec -B $PWD anaconda3.sif python my_script.py
 ```
 
-As the container image is a single large file, you end up doing a single large read from the work file system rather
+As the container image is a single large file, you end up doing a single large read from the epccfs file system rather
 than lots of small reads of individual Python files, this improves the performance of Python and reduces the 
 detrimental impact on the wider file system performance for all users.
 
@@ -172,9 +172,9 @@ If you want additional packages that are not available in the standard container
 you will need to build your own container images. If you need help to do this, then please
 contact the [Cirrus Service Desk](mailto:support@cirrus.ac.uk)
 
-#### Install conda on the work file system
+#### Install conda on the epccfs file system
 
-To do this, specify an install location in your directories on the work file system when
+To do this, specify an install location in your directories on the epccfs file system when
 prompted in the conda installation process.
 
 ### Conda additions to shell configuration files
@@ -183,7 +183,7 @@ During the install process most conda-based distributions will ask a question li
 
 > Do you wish the installer to initialize Miniconda3 by running conda init?
 
-If you are installing to the Cirrus work directories, you 
+If you are installing to the Cirrus epccfs directories, you 
 should answer "no" to this question.
 
 Adding the initialisation to shell startup scripts (typically `.bashrc`) means that every time
@@ -192,7 +192,7 @@ within the conda installation. This approach was designed for the case where a u
 conda on their personal device and so is the only user of the file system. For shared file systems
 such as those on Cirrus, this places a large load on the file system and will lead to you seeing 
 slow login times and slow response from your command line on Cirrus. It will also lead to degraded
-read/write performance from the work file systems for you and other users so should be avoided at 
+read/write performance from the epccfs file systems for you and other users so should be avoided at 
 all costs.
 
 If you have previously installed a conda distribution and answered "yes" to the question about
@@ -203,14 +203,14 @@ like:
 ```
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/work/t01/t01/auser/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+__conda_setup="$('/epccfs/t01/t01/auser/miniconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
 eval "$__conda_setup"
 else
-if [ -f "/work/t01/t01/auser/miniconda3/etc/profile.d/conda.sh" ]; then
-. "/work/t01/t01/auser/miniconda3/etc/profile.d/conda.sh"
+if [ -f "/epccfs/t01/t01/auser/miniconda3/etc/profile.d/conda.sh" ]; then
+. "/epccfs/t01/t01/auser/miniconda3/etc/profile.d/conda.sh"
 else
-export PATH="/work/t01/t01/auser/miniconda3/bin:$PATH"
+export PATH="/epccfs/t01/t01/auser/miniconda3/bin:$PATH"
 fi
 fi
 unset __conda_setup
@@ -226,7 +226,7 @@ follows, where you would replace the path to `miniconda3` with the path you
 chose for your own installation:
 
 ```
-source /work/t01/t01/auser/miniconda3/bin/activate
+source /epccfs/t01/t01/auser/miniconda3/bin/activate
 ```
 
 ### Using Cray Python packages in Conda
@@ -262,11 +262,11 @@ the environment. Any paths in a file with this extension at the location below
 will be checked by conda for external packages (*i.e.* it does not need to be
 named `cray-python.pth` as we do here -- anything ending in `.pth` will work --
 but this name makes sense). If you installed Conda at
-`/work/t01/t01/auser/miniconda3`, then you should open
-`/work/t01/t01/auser/miniconda3/envs/cray-test/lib/python3.11/site-packages/cray-python.pth`
+`/epccfs/t01/t01/auser/miniconda3`, then you should open
+`/epccfs/t01/t01/auser/miniconda3/envs/cray-test/lib/python3.11/site-packages/cray-python.pth`
 in the text editor of your choice, such as `nano`, `vim` or `emacs`:
 ```
-(base) [auser@login01 ~]$ vim /work/t01/t01/auser/miniconda3/envs/cray-test/lib/python3.11/site-packages/cray-python.pth
+(base) [auser@login01 ~]$ vim /epccfs/t01/t01/auser/miniconda3/envs/cray-test/lib/python3.11/site-packages/cray-python.pth
 ```
 In this file, add a single line which is the path to the location of the Cray
 Python packages:
@@ -429,10 +429,10 @@ and compute nodes on Cirrus.
 
 Please follow these steps.
 
-1. Install JupyterLab in your work directory.
+1. Install JupyterLab in your epccfs directory.
    ```
    module load cray-python
-   export PYTHONUSERBASE=/work/t01/t01/auser/.local
+   export PYTHONUSERBASE=/epccfs/t01/t01/auser/.local
    export PATH=$PYTHONUSERBASE/bin:$PATH
    # source <<path to virtual environment>>/bin/activate  # If using a virtualenvironment uncomment this line and remove the --user flag from the next
    
@@ -452,7 +452,7 @@ Please follow these steps.
    ```
    In this case, the node id is `cs-n0034`. Now execute the following on the compute node.
    ```
-   cd /work/t01/t01/auser # Update the path to your work directory
+   cd /epccfs/t01/t01/auser # Update the path to your epccfs directory
    export PYTHONUSERBASE=$(pwd)/.local
    export PATH=$PYTHONUSERBASE/bin:$PATH
    export HOME=$(pwd)
@@ -515,7 +515,7 @@ Please follow these steps:
 
 ```
 module load cray-python
-export PYTHONUSERBASE=/work/t01/t01/auser/.local
+export PYTHONUSERBASE=/epccfs/t01/t01/auser/.local
 export PATH=$PYTHONUSERBASE/bin:$PATH
 
 pip install --user dask-jobqueue --upgrade
@@ -542,7 +542,7 @@ cluster = SLURMCluster(cores=288,
                        local_directory='$PWD',
                        interface='hsn0',
                        env_extra=['module load cray-python',
-                                  'export PYTHONUSERBASE=/work/t01/t01/auser/.local/',
+                                  'export PYTHONUSERBASE=/epccfs/t01/t01/auser/.local/',
                                   'export PATH=$PYTHONUSERBASE/bin:$PATH',
                                   'export PYTHONPATH=$PYTHONUSERBASE/lib/python3.8/site-packages:$PYTHONPATH'])
 

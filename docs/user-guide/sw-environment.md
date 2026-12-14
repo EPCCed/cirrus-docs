@@ -111,23 +111,23 @@ currently available to load, use:
 ```
 auser@login01:~> module avail
 
----- /work/y07/shared/cirrus-ex/cirrus-ex-lmod/apps/mpi/crayclang/16.0/ofi/1.0/x86-turin/1.0/cray-mpich/8.0 ----
+---- /epccfs/y07/shared/cirrus-ex/cirrus-ex-lmod/apps/mpi/crayclang/16.0/ofi/1.0/x86-turin/1.0/cray-mpich/8.0 ----
    xthi/1.0
 
----- /work/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/cce/19.0.0 ----
+---- /epccfs/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/cce/19.0.0 ----
    eigen/3.4.0    lammps/20250612    metis/5.1.0    parmetis/4.0.3    petsc/3.23.4
 
 ---------------- /opt/cray/pe/lmod/modulefiles/mpi/crayclang/16.0/ofi/1.0/cray-mpich/8.0 ----------------
    cray-hdf5-parallel/1.14.3.5    cray-mpixlate/1.0.7    cray-parallel-netcdf/1.12.3.17
 
------ /work/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/Core ------
+----- /epccfs/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/Core ------
    castep/24.1    likwid/5.4.1       openfoam/2412     python-venv/1.0
    cp2k/2025.1    openfoam-org/12    py-torch/2.7.1    python/3.11.7
 
--------------------------- /work/y07/shared/cirrus-ex/cirrus-ex-lmod/apps/core --------------------------
+-------------------------- /epccfs/y07/shared/cirrus-ex/cirrus-ex-lmod/apps/core --------------------------
    vasp/6/6.5.1
 
-------------------------- /work/y07/shared/cirrus-ex/cirrus-ex-lmod/utils/core --------------------------
+------------------------- /epccfs/y07/shared/cirrus-ex/cirrus-ex-lmod/utils/core --------------------------
    cmake/4.1.2    cse_env/0.2      (L,D)    epcc-setup-env (L)    spack/1.0.2/0.1
    cse_env/0.1    epcc-reframe/0.5          reframe/4.8.4         spack/1.0.2/0.2 (D)
 
@@ -310,7 +310,7 @@ Due to MODULEPATH changes, the following have been reloaded:
 
 [auser@login03 ~]$ module avail libxc
 
-------- /work/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/gcc/14.2 -------
+------- /epccfs/y07/shared/cirrus-ex/cirrus-ex-software/spack-cirrus-ex/0.2/cirrus-ex-cse/modules/gcc/14.2 -------
    libxc/7.0.0
 
 Module defaults are chosen based on Find First Rules due to Name/Version/Version modules found in the module tree.

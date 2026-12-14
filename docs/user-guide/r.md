@@ -109,7 +109,7 @@ On completion, the output of the R script will be available in the job output fi
 ## Adding additional R packages
 
 As the home file system is not available on the compute nodes, you must install 
-additional R packages in a location on the work file system. The simplest way of
+additional R packages in a location on the epccfs file system. The simplest way of
 doing this is to use the `R_LIBS` environment variable. 
 
 In addition, you must ensure that the GCC compiler environment it loaded so that
@@ -130,10 +130,10 @@ For example, if you are user `auser` in the `t01` project and want to add the
    [auser@login02 auser]$ module load cray-R
    ```
 
-3. Move to the work directory and create a directory to hold custom R package
+3. Move to the epccfs directory and create a directory to hold custom R package
    installs (called `R-packages` in this example):
    ```
-   [auser@login02 auser]$ cd /work/t01/t01/auser
+   [auser@login02 auser]$ cd /epccfs/t01/t01/auser
    [auser@login02 auser]$ mkdir R-packages
    ```
    **Note:** If you already created a directory like this for previous custom package
@@ -142,7 +142,7 @@ For example, if you are user `auser` in the `t01` project and want to add the
 4. Set the `R_LIBS` environment variable to point to the new directory you 
    just created
    ```
-   [auser@login02 auser]$ export R_LIBS=/work/t01/t01/auser/R-packages
+   [auser@login02 auser]$ export R_LIBS=/epccfs/t01/t01/auser/R-packages
    ```
 
 5. Start R and install the `xts` package:
@@ -177,7 +177,7 @@ For example, if you are user `auser` in the `t01` project and want to add the
     You must set `R_LIBS` to point to your custom directory each time you want
     to use R and use packages you have installed using:
     ```
-    export R_LIBS=/work/t01/t01/auser/R-packages
+    export R_LIBS=/epccfs/t01/t01/auser/R-packages
     ```
 
     If you do not do this, the custom packages you have installed will not be
