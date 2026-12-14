@@ -197,7 +197,7 @@ jobs.
 | largescale   | 1 job                 | 4 jobs               | 12 hours     | 640 nodes | standard         | Minimum job size of 129 nodes      |
 | long         | Not set              | 128 jobs             | 4 days       | 16 nodes                     | standard         | Maximum of 16 nodes or 4,608 cores in use by any one user at any time. Maximum of 128 nodes in use by this QoS.      |
 | short        | 1 job                 | 2 jobs               | 20 minutes   | 2 nodes                       | standard         |       |
-| lowpriority  | Not set             | 16 jobs             | 3 hours       | 16 nodes     | standard        | Usage is not charged. Only available to projects from UKRI access routes. Maximum of 16 nodes or 4,608 cores in use by any one user at any time. |
+| lowpriority  | Not set             | 16 jobs             | 12 hours       | 64 nodes     | standard        | Usage is not charged. Only available to projects from UKRI access routes. Maximum of 16 nodes or 4,608 cores in use by any one user at any time. Limits temporarily increased over festive period. |
 | reservation  | Not set             | No limit             | No limit       | No limit     | standard, highmem        | Only usable within reservation. |
 
 !!! Note
