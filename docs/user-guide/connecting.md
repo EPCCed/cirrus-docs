@@ -5,16 +5,23 @@ directly from a command line terminal or using an SSH client. In
 addition data can be transferred to and from the Cirrus system using
 `scp` from the command line or by using a file transfer client.
 
-Before following the process below, we assume you have set up an account
-on Cirrus through the EPCC SAFE. Documentation on how to do this can be
-found at:
-
-[SAFE Guide for  Users](https://epcced.github.io/safe-docs/safe-for-users/)
-
 This section covers the basic connection methods.
 
 !!! tip
     The current login address for Cirrus is `login.cirrus.ac.uk`.
+
+!!! note "Cirrus projects on EIDF Portal and on EPCC SAFE"
+    There are two approaches to managing project resources and accounts on Cirrus: using the EIDF Portal website or using the EPCC SAFE website. Typically, each project will use one of these approaches. If you have an EIDF project (i.e. the project code is something like eidf001) then you should use the EIDF Portal. If your project code is not in this form, you should use EPCC SAFE to manage the project and accounts instead.
+
+The process described below assumes you are using EPCC SAFE to manage your account on Cirrus. If you are an EIDF project using the EIDF Portal, then please see the [EIDF Cirrus account documentation](https://docs.eidf.ac.uk/services/cirrus/account-management/) and skip to the [SSH Clients section](#ssh-clients) once you have completed account setup.
+
+## Setup your account using EPCC SAFE
+
+Documentation on how to do this can be found at:
+
+[SAFE Guide for  Users](https://epcced.github.io/safe-docs/safe-for-users/)
+
+
 
 ## Access credentials: MFA
 
