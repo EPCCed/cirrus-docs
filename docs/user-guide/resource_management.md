@@ -55,6 +55,9 @@ descriptions in the [Data Management and Transfer section](data.md)
 We strongly advise that you keep copies of any critical data on on an
 alternative system that is fully backed up.
 
+!!! Note "Snapshots"
+    [Snapshots](./data#snapshots-on-epccfs) of the data on EPCCFS storage are taken periodically and may be used to retrieve older versions or deleted files.
+
 ## Sharing data with other Cirrus users
 
 How you share data with other Cirrus users depends on whether or not
