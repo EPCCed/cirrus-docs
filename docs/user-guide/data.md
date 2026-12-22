@@ -112,6 +112,9 @@ A full path name can be specified if required.
     ensure you have copies of any critical data in a secure location to
     protect against loss of data from hardware failures.
 
+!!! Note "Snapshots"
+    [Snapshots](#snapshots-on-epccfs) of the data on EPCCFS storage are taken periodically and may be used to retrieve older versions or deleted files.
+
 Every project has an allocation on the EPCCFS storage and your
 project's space can always be accessed via the path
 `/epccfs/[project-code]`. The EPCCFS storage provides a large 
